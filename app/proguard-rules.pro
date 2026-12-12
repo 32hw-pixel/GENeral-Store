@@ -20,5 +20,12 @@
 -keep class org.webrtc.** { *; }
 -dontwarn org.webrtc.**
 -keep class com.example.data.** { *; }
--keepattributes Signature,InnerClasses,EnclosingMethod
+-keep class * extends androidx.room.RoomDatabase
+-keep @androidx.room.Entity class * { *; }
+-keepattributes Signature,InnerClasses,EnclosingMethod,RuntimeVisibleAnnotations
+-dontwarn okhttp3.**
+-dontwarn okio.**
+-dontwarn javax.annotation.**
+-dontwarn org.conscrypt.**
+
 
