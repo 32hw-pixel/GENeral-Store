@@ -88,7 +88,11 @@ jobs:
           keytool -list -v -keystore /tmp/ci-upload-key.jks -alias upload -storepass "${STORE_PASSWORD:-android}" | grep -E "SHA1:|SHA256:" || true
 
       - name: Build Compact Release APK (< 25 MB)
-        run: ./gradlew :app:assembleRelease --no-daemon
+        run: |
+          ./gradlew :app:assembleRelease --no-daemon
+          ls -lh app/build/outputs/apk/release/app-release.apk
+          SIZE_BYTES=$(stat -c%s app/build/outputs/apk/release/app-release.apk)
+          echo "Release APK size: ${SIZE_BYTES} bytes"
 
       - name: Upload Compact Release APK Artifact
         uses: actions/upload-artifact@v4

@@ -81,6 +81,16 @@ android {
   }
 }
 
+androidComponents {
+  onVariants(selector().withBuildType("release")) { variant ->
+    variant.packaging.jniLibs.excludes.addAll(
+      "lib/armeabi-v7a/**",
+      "lib/x86/**",
+      "lib/x86_64/**"
+    )
+  }
+}
+
 // Configure the Secrets Gradle Plugin to use .env and .env.example files
 // to match the convention used in Web projects.
 secrets {
