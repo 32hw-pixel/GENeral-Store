@@ -51,9 +51,9 @@ android {
     release {
       isCrunchPngs = false
       isMinifyEnabled = true
-      isShrinkResources = false
+      isShrinkResources = true
       ndk {
-        abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+        abiFilters += listOf("arm64-v8a", "armeabi-v7a")
       }
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
